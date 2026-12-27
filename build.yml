@@ -1,0 +1,25 @@
+name: build-windows
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Rust (stable, MSVC)
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Build release
+        run: cargo build --release
+
+      - name: Upload vega-frame.exe
+        uses: actions/upload-artifact@v4
+        with:
+          name: vega-frame-windows-x64
+          path: target/release/vega-frame.exe
+          if-no-files-found: error
